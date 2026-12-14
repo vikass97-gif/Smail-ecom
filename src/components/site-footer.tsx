@@ -7,14 +7,14 @@ export default function SiteFooter() {
         <div className="footer-brand-block">
           <Link className="brand brand-footer" href="/" aria-label="COCOONELLE، الصفحة الرئيسية">
             <span className="brand-mark">c</span>
-            <span className="brand-name">COCOONELLE<span>بيت الهدايا الدافئة</span></span>
+            <span className="brand-name">COCOONELLE<span>هدايا كتدفّي القلب</span></span>
           </Link>
-          <p>هدايا مختارة بعناية، ولحظات تبقى في الذاكرة.</p>
+          <p>هدايا مختارة بكل عناية، ولحظات زوينة كتبقى فالبال.</p>
         </div>
-        <div className="footer-column"><span className="footer-label">اكتشفوا</span><Link href="/#coffrets">أطقم الهدايا</Link><Link href="/#histoire">قصتنا</Link></div>
-        <div className="footer-column"><span className="footer-label">في خدمتكم</span><Link href="/faq">الأسئلة الشائعة</Link><Link href="/contact">تواصلوا معنا</Link></div>
+        <div className="footer-column"><span className="footer-label">تصفحو</span><Link href="/#coffrets">باقات الهدايا</Link><Link href="/#histoire">الحكاية ديالنا</Link></div>
+        <div className="footer-column"><span className="footer-label">حنا هنا باش نعاونوكم</span><Link href="/faq">أسئلة كتهمكم</Link><Link href="/contact">تاصلو بينا</Link></div>
       </div>
-      <div className="footer-bottom"><span>© COCOONELLE. جميع الحقوق محفوظة.</span><span>صُمّم بعناية في المغرب</span></div>
+      <div className="footer-bottom"><span>© COCOONELLE. جميع الحقوق محفوظة.</span><span>تصمّم بكل عناية فالمغرب</span></div>
     </footer>
   );
 }

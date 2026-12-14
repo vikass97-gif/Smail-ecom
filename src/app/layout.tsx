@@ -4,8 +4,8 @@ import SiteFooter from "@/components/site-footer";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "COCOONELLE — هدايا مليئة بالدفء",
-  description: "اكتشفوا أطقم هدايا COCOONELLE، مع التوصيل والدفع عند الاستلام في المغرب.",
+  title: "COCOONELLE — هدايا كتدفّي القلب",
+  description: "اكتاشفو باقات هدايا COCOONELLE، مع التوصيل لجميع أنحاء المغرب والدفع ملي توصلكم.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
