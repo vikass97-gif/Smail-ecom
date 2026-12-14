@@ -36,11 +36,14 @@ const QUESTIONS = [
 ];
 
 type PackId = (typeof PACKS)[number]['id'];
+type GiftWrap = 'none' | 'box' | 'box-bag';
 
 export default function Home() {
   const [colorIdx, setColorIdx] = useState(0);
   const [packId, setPackId] = useState<PackId>('echarpe');
   const [galleryIndex, setGalleryIndex] = useState(0);
+  const [giftWrap, setGiftWrap] = useState<GiftWrap>('none');
+  const [giftMessage, setGiftMessage] = useState('');
   const [qty, setQty] = useState(1);
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
@@ -80,6 +83,9 @@ export default function Home() {
       '',
       `• ${pack.name} × ${qty}: ${pack.price * qty} درهم`,
       `• اللون: ${COLORS[colorIdx].name}`,
+      ...(giftWrap !== 'none' ? [`• تغليف هدية: ${giftWrap === 'box' ? 'علبة هدية' : 'علبة مع كيس'}`] : []),
+      ...(giftMessage.trim() ? [`• رسالة الهدية: ${giftMessage.trim()}`] : []),
+      ...(giftWrap !== 'none' ? ['• ثمن التغليف: غادي نتافقو عليه قبل تأكيد الطلب'] : []),
       `• التوصيل: ${delivery === 0 ? 'علينا' : `${delivery} درهم`}`,
       `• المجموع ملي يوصلني: ${total} درهم`,
       '',
@@ -221,6 +227,20 @@ export default function Home() {
                 <div className="summary-line"><span>التوصيل</span><span>{delivery === 0 ? 'علينا' : `${delivery} درهم`}</span></div>
                 <div className="summary-total"><span>المجموع ملي يوصل الطلب</span><strong>{total} <small>درهم</small></strong></div>
               </div>
+
+              {pack.id === 'echarpe' && <fieldset className="gift-options">
+                <legend>باغيين تزيدو لمسة ديال الهدية؟</legend>
+                <div className="gift-wrap-choices" role="radiogroup" aria-label="اختيار تغليف الهدية">
+                  {([
+                    ['none', 'بلا تغليف إضافي'],
+                    ['box', 'علبة هدية'],
+                    ['box-bag', 'علبة مع كيس'],
+                  ] as const).map(([value, label]) => <button key={value} type="button" role="radio" aria-checked={giftWrap === value} className={giftWrap === value ? 'gift-wrap-choice gift-wrap-choice-selected' : 'gift-wrap-choice'} onClick={() => setGiftWrap(value)}>{label}</button>)}
+                </div>
+                <label htmlFor="gift-message">رسالة قصيرة نهديها مع الشال (اختياري)</label>
+                <textarea id="gift-message" rows={2} maxLength={180} value={giftMessage} onChange={(event) => setGiftMessage(event.target.value)} placeholder="كتبو هنا الرسالة اللي بغيتو توصل..." />
+                {giftWrap !== 'none' && <p className="gift-price-note">ثمن التغليف غادي نأكدو ليكم فالواتساب قبل ما نثبتو الطلب.</p>}
+              </fieldset>}
 
               <div className="form-fields">
                 <label htmlFor="customer-name">الاسم الكامل</label>
