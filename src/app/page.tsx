@@ -7,15 +7,25 @@ import { ArrowDown, ArrowRight, Check, ChevronDown, Gift, Heart, PackageCheck, P
 const WHATSAPP_NUMBER = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.replace(/\D/g, '') ?? '';
 
 const COLORS = [
-  { name: 'بيج ذهبي', hex: '#cbb59c' },
-  { name: 'كحل أنيق', hex: '#292521' },
-  { name: 'وردي هادئ', hex: '#d8a6a3' },
+  { name: 'وردي', hex: '#d8a6a3', image: '/products/echarpe-rose.jpg' },
+  { name: 'زرق', hex: '#2454a4', image: '/products/echarpe-bleue.jpg' },
+  { name: 'أبيض', hex: '#f4f1e9', image: '/products/echarpe-blanche.jpg' },
+  { name: 'حمر', hex: '#b82d35', image: '/products/echarpe-rouge.jpg' },
 ];
 
 const PACKS = [
+  { id: 'echarpe', name: 'شال الدفا', price: 169, description: 'شال ناعم ودافي، متوفر بألوان زوينة باش يكمل إطلالتكم فالشتا.' },
   { id: 'douceur', name: 'باك الدفا', price: 249, oldPrice: 349, description: 'قبعة ديال الشتا، كوانتات ديال التليفون، علبة هدية وكارط زوينة.' },
   { id: 'prestige', name: 'باك الأناقة', price: 349, oldPrice: 499, description: 'باك الدفا مع شال لايق عليه وشمعة صغيرة.' },
   { id: 'duo', name: 'باك جوج', price: 449, oldPrice: 698, description: 'جوج باكات ديال الدفا، والتوصيل علينا.', featured: true },
+];
+
+const PRODUCT_IMAGES = [
+  { src: '/products/echarpe-rose.jpg', alt: 'شال وردي ناعم', colorIdx: 0 },
+  { src: '/products/echarpe-bleue.jpg', alt: 'شال زرق فجو شتوي', colorIdx: 1 },
+  { src: '/products/echarpe-blanche.jpg', alt: 'شال أبيض ناعم', colorIdx: 2 },
+  { src: '/products/echarpe-rouge.jpg', alt: 'شال حمر دافي', colorIdx: 3 },
+  { src: '/products/echarpe-rouge-2.jpg', alt: 'الشال الحمر من زاوية أخرى', colorIdx: 3 },
 ];
 
 const QUESTIONS = [
@@ -29,7 +39,8 @@ type PackId = (typeof PACKS)[number]['id'];
 
 export default function Home() {
   const [colorIdx, setColorIdx] = useState(0);
-  const [packId, setPackId] = useState<PackId>('duo');
+  const [packId, setPackId] = useState<PackId>('echarpe');
+  const [galleryIndex, setGalleryIndex] = useState(0);
   const [qty, setQty] = useState(1);
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
@@ -38,7 +49,7 @@ export default function Home() {
   const [faqOpen, setFaqOpen] = useState<number | null>(0);
   const [formError, setFormError] = useState('');
 
-  const pack = PACKS.find((item) => item.id === packId) ?? PACKS[2];
+  const pack = PACKS.find((item) => item.id === packId) ?? PACKS[0];
   const delivery = pack.id === 'duo' ? 0 : 29;
   const total = pack.price * qty + delivery;
 
@@ -103,20 +114,12 @@ export default function Home() {
 
           <div className="hero-visual">
             <div className="hero-image-frame">
-              <Image
-                src="https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=1200&auto=format&fit=crop"
-                alt="أجواء دافئة، صورة للتوضيح"
-                width={900}
-                height={1100}
-                unoptimized
-                priority
-                className="hero-image"
-              />
+              <Image src="/products/echarpe-rose.jpg" alt="شال الدفا من COCOONELLE" width={1200} height={1597} priority className="hero-image" />
               <div className="image-caption"><span>COCOONELLE</span><span>هدية من القلب</span></div>
             </div>
             <div className="floating-note"><Gift size={19} strokeWidth={1.5} /><span>فرحة<br />الهدية</span></div>
             <div className="hero-orbit" aria-hidden="true" />
-            <p className="visual-note">صورة للتوضيح — تصاور المنتوجات غادي نزيدوهم قريب</p>
+            <p className="visual-note">شال الدفا — متوفر بألوان مختلفة ابتداءً من 169 درهم</p>
           </div>
         </section>
 
@@ -130,7 +133,7 @@ export default function Home() {
           <div className="section-heading">
             <div>
               <p className="eyebrow">باقاتنا</p>
-              <h2 id="collection-title">ثلاث باقات، وفرحة وحدة كبيرة.</h2>
+              <h2 id="collection-title">اختارو الهدية اللي تفرّحكم.</h2>
             </div>
             <p>اختارو الباقة اللي كتعبر على محبتكم. كل تفصيلة فيها وجدناها باش تهديوها بكل فرحة.</p>
           </div>
@@ -148,10 +151,11 @@ export default function Home() {
                 >
                   {item.featured && <span className="product-ribbon">فرحة بجوج</span>}
                   <span className={`product-number product-number-${index + 1}`}>0{index + 1}</span>
-                  <span className="product-card-top"><Gift size={23} strokeWidth={1.4} /><span>{item.featured ? 'باك بجوج' : 'باك هدية'}</span></span>
+                  {item.id === 'echarpe' && <span className="product-image-wrap"><Image src={COLORS[colorIdx].image} alt={`شال الدفا باللون ${COLORS[colorIdx].name}`} width={900} height={1200} className="product-image" /></span>}
+                  <span className="product-card-top"><Gift size={23} strokeWidth={1.4} /><span>{item.id === 'echarpe' ? 'شال' : item.featured ? 'باك بجوج' : 'باك هدية'}</span></span>
                   <span className="product-name">{item.name}</span>
                   <span className="product-description">{item.description}</span>
-                  <span className="product-price-row"><span className="product-price" dir="rtl">{item.price} <small>درهم</small></span><s>{item.oldPrice} درهم</s></span>
+                  <span className="product-price-row"><span className="product-price" dir="rtl">{item.price} <small>درهم</small></span>{'oldPrice' in item && <s>{item.oldPrice} درهم</s>}</span>
                   <span className="product-select">{selected ? <><Check size={16} /> اخترتو هاد الباك</> : <>اختارو هاد الباك <ArrowRight size={16} /></>}</span>
                 </button>
               );
@@ -204,10 +208,16 @@ export default function Home() {
             </div>
 
             <div className="order-form-wrap">
+              {pack.id === 'echarpe' && <div className="product-gallery">
+                <div className="product-gallery-main"><Image src={PRODUCT_IMAGES[galleryIndex].src} alt={PRODUCT_IMAGES[galleryIndex].alt} width={1200} height={1597} priority /></div>
+                <div className="product-gallery-thumbs" aria-label="تصاور وألوان الشال">
+                  {PRODUCT_IMAGES.map((photo, index) => <button key={photo.src} type="button" className={galleryIndex === index ? 'gallery-thumb gallery-thumb-active' : 'gallery-thumb'} onClick={() => { setGalleryIndex(index); setColorIdx(photo.colorIdx); }} aria-label={`شوفو ${photo.alt}`} aria-pressed={galleryIndex === index}><Image src={photo.src} alt="" width={96} height={112} /></button>)}
+                </div>
+              </div>}
               <div className="order-summary">
                 <div className="summary-heading"><span>تفاصيل الطلب</span><span>{pack.name}</span></div>
                 <div className="summary-line"><span>العدد</span><div className="quantity-control"><button type="button" aria-label="نقصو العدد" onClick={() => setQty(Math.max(1, qty - 1))}>−</button><span>{qty}</span><button type="button" aria-label="زيدو العدد" onClick={() => setQty(qty + 1)}>+</button></div></div>
-                <div className="summary-line"><span>اللون</span><span className="color-choice">{COLORS[colorIdx].name}<span className="color-dots">{COLORS.map((color, index) => <button key={color.name} type="button" aria-label={`اختيار اللون ${color.name}`} aria-pressed={index === colorIdx} onClick={() => setColorIdx(index)} style={{ backgroundColor: color.hex }} />)}</span></span></div>
+                <div className="summary-line"><span>اللون</span><span className="color-choice">{COLORS[colorIdx].name}<span className="color-dots">{COLORS.map((color, index) => <button key={color.name} type="button" aria-label={`اختيار اللون ${color.name}`} aria-pressed={index === colorIdx} onClick={() => { setColorIdx(index); setGalleryIndex(index); }} style={{ backgroundColor: color.hex }} />)}</span></span></div>
                 <div className="summary-line"><span>التوصيل</span><span>{delivery === 0 ? 'علينا' : `${delivery} درهم`}</span></div>
                 <div className="summary-total"><span>المجموع ملي يوصل الطلب</span><strong>{total} <small>درهم</small></strong></div>
               </div>
