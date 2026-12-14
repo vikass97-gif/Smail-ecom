@@ -2,17 +2,17 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: 'Questions fréquentes | COCOONELLE',
-  description: 'Informations sur les coffrets, la commande, la livraison et le paiement à la réception.',
+  title: 'الأسئلة الشائعة | COCOONELLE',
+  description: 'معلومات حول أطقم الهدايا والطلب والتوصيل والدفع عند الاستلام.',
 };
 
 const QUESTIONS = [
-  ['Comment régler ma commande ?', 'Le règlement se fait à la réception, directement auprès du livreur.'],
-  ['Où livrez-vous ?', 'La livraison est proposée au Maroc. Nous confirmons la disponibilité et le délai avec vous avant l’expédition.'],
-  ['Comment confirmer ma commande ?', 'Après votre demande sur WhatsApp, la boutique vous contacte pour confirmer les détails.'],
-  ['Puis-je choisir la couleur ?', 'Oui. Choisissez la couleur de votre coffret dans le formulaire avant d’envoyer votre demande.'],
-  ['Quels sont les frais de livraison ?', 'Les frais dépendent du coffret choisi. Le montant est affiché dans le récapitulatif avant la confirmation.'],
-  ['Puis-je commander plusieurs coffrets ?', 'Oui. Modifiez la quantité dans le récapitulatif de commande.'],
+  ['كيف يمكنني دفع ثمن الطلب؟', 'يتم الدفع عند الاستلام مباشرةً إلى عامل التوصيل.'],
+  ['إلى أين يتم التوصيل؟', 'نوفر التوصيل داخل المغرب. سنتواصل معكم لتأكيد إمكانية التوصيل والمدة قبل الإرسال.'],
+  ['كيف أؤكد طلبي؟', 'بعد إرسال طلبكم عبر واتساب، سيتواصل معكم فريق المتجر لتأكيد التفاصيل.'],
+  ['هل يمكنني اختيار اللون؟', 'نعم، اختاروا اللون المفضل من نموذج الطلب قبل إرساله.'],
+  ['ما رسوم التوصيل؟', 'تختلف الرسوم حسب الطقم. يظهر المبلغ في ملخص الطلب قبل التأكيد.'],
+  ['هل يمكنني طلب أكثر من طقم؟', 'نعم، يمكنكم تعديل الكمية في ملخص الطلب.'],
 ];
 
 export default function FaqPage() {
@@ -20,9 +20,9 @@ export default function FaqPage() {
     <main className="inner-page">
       <div className="section-wrap">
         <div className="inner-page-heading">
-          <p className="eyebrow">À votre écoute</p>
-          <h1>Questions <em>fréquentes.</em></h1>
-          <p className="page-lead">Les informations utiles pour choisir votre coffret et préparer votre commande.</p>
+          <p className="eyebrow">نحن هنا لمساعدتكم</p>
+          <h1>الأسئلة <em>الشائعة.</em></h1>
+          <p className="page-lead">إجابات تساعدكم على اختيار الطقم وتجهيز طلبكم بكل سهولة.</p>
         </div>
         <div className="inner-faq-list">
           {QUESTIONS.map(([question, answer]) => (
@@ -32,7 +32,7 @@ export default function FaqPage() {
             </section>
           ))}
         </div>
-        <Link className="button button-dark" href="/#coffrets" style={{ marginTop: 32 }}>Choisir un coffret <span aria-hidden="true">→</span></Link>
+        <Link className="button button-dark" href="/#coffrets" style={{ marginTop: 32 }}>اختاروا طقم هدايا <span aria-hidden="true">←</span></Link>
       </div>
     </main>
   );

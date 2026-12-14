@@ -5,16 +5,16 @@ export default function SiteFooter() {
     <footer className="site-footer">
       <div className="footer-main">
         <div className="footer-brand-block">
-          <Link className="brand brand-footer" href="/" aria-label="Cocoonelle, accueil">
+          <Link className="brand brand-footer" href="/" aria-label="COCOONELLE، الصفحة الرئيسية">
             <span className="brand-mark">c</span>
-            <span className="brand-name">COCOONELLE<span>MAISON DE DOUCEUR</span></span>
+            <span className="brand-name">COCOONELLE<span>بيت الهدايا الدافئة</span></span>
           </Link>
-          <p>Des attentions choisies, des moments qui restent.</p>
+          <p>هدايا مختارة بعناية، ولحظات تبقى في الذاكرة.</p>
         </div>
-        <div className="footer-column"><span className="footer-label">Découvrir</span><Link href="/#coffrets">Nos coffrets</Link><Link href="/#histoire">La maison</Link></div>
-        <div className="footer-column"><span className="footer-label">À votre service</span><Link href="/faq">Questions fréquentes</Link><Link href="/contact">Nous contacter</Link></div>
+        <div className="footer-column"><span className="footer-label">اكتشفوا</span><Link href="/#coffrets">أطقم الهدايا</Link><Link href="/#histoire">قصتنا</Link></div>
+        <div className="footer-column"><span className="footer-label">في خدمتكم</span><Link href="/faq">الأسئلة الشائعة</Link><Link href="/contact">تواصلوا معنا</Link></div>
       </div>
-      <div className="footer-bottom"><span>© COCOONELLE. Tous droits réservés.</span><span>Imaginé avec soin au Maroc</span></div>
+      <div className="footer-bottom"><span>© COCOONELLE. جميع الحقوق محفوظة.</span><span>صُمّم بعناية في المغرب</span></div>
     </footer>
   );
 }

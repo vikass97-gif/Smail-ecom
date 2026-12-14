@@ -4,13 +4,13 @@ import SiteFooter from "@/components/site-footer";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "COCOONELLE — Coffrets cadeaux tout doux",
-  description: "Offrez un coffret Cocoonelle : chapka douce, gants tactiles et livraison avec paiement à la réception au Maroc.",
+  title: "COCOONELLE — هدايا مليئة بالدفء",
+  description: "اكتشفوا أطقم هدايا COCOONELLE، مع التوصيل والدفع عند الاستلام في المغرب.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="fr" className="h-full antialiased">
+    <html lang="ar" dir="rtl" className="h-full antialiased">
       <body className="min-h-full flex flex-col">
         <SiteHeader />
         {children}

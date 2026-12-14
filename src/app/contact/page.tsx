@@ -3,8 +3,8 @@ import Link from 'next/link';
 import { ArrowRight, Gift } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Contact | COCOONELLE',
-  description: 'Contactez COCOONELLE au sujet de votre commande ou de nos coffrets cadeaux.',
+  title: 'تواصلوا معنا | COCOONELLE',
+  description: 'تواصلوا مع COCOONELLE للاستفسار عن طلبكم أو أطقم الهدايا.',
 };
 
 export default function ContactPage() {
@@ -12,16 +12,16 @@ export default function ContactPage() {
     <main className="inner-page">
       <div className="section-wrap">
         <div className="inner-page-heading">
-          <p className="eyebrow">Nous sommes là pour vous</p>
-          <h1>Parlons de votre <em>cadeau.</em></h1>
-          <p className="page-lead">Une question sur un coffret ou votre commande ? Nous vous répondrons avec plaisir.</p>
+          <p className="eyebrow">يسعدنا تواصلكم</p>
+          <h1>لنتحدث عن <em>هديتكم.</em></h1>
+          <p className="page-lead">هل لديكم استفسار حول أحد الأطقم أو طلبكم؟ يسعدنا مساعدتكم.</p>
         </div>
         <section className="contact-panel">
           <div>
-            <h2>Une attention à préparer ?</h2>
-            <p>Pour une commande, choisissez votre coffret et laissez vos coordonnées. La boutique vous contactera afin de confirmer les détails.</p>
+            <h2>هل تودون تجهيز هدية؟</h2>
+            <p>اختاروا طقم الهدايا وأدخلوا بياناتكم. سيتواصل معكم المتجر لتأكيد تفاصيل الطلب.</p>
           </div>
-          <Link href="/#commander" className="button button-dark"><Gift size={17} /> Préparer ma commande <ArrowRight size={16} /></Link>
+          <Link href="/#commander" className="button button-dark"><Gift size={17} /> ابدأوا طلبكم <ArrowRight size={16} /></Link>
         </section>
       </div>
     </main>
