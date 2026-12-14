@@ -89,8 +89,8 @@ export default function Home() {
         <section className="hero-section" aria-labelledby="hero-title">
           <div className="hero-copy">
             <p className="eyebrow"><span className="eyebrow-line" /> L’art d’offrir autrement</p>
-            <h1 id="hero-title">Un peu de douceur,<br /><em>beaucoup d’attention.</em></h1>
-            <p className="hero-description">Des coffrets soigneusement composés pour réchauffer les journées et faire plaisir, tout simplement.</p>
+            <h1 id="hero-title">Offrir un peu<br />de <em>douceur.</em></h1>
+            <p className="hero-description">Des coffrets cadeaux délicatement composés pour réchauffer les journées et faire plaisir, tout simplement.</p>
             <div className="hero-actions">
               <a href="#coffrets" className="button button-dark">Découvrir les coffrets <ArrowRight size={17} /></a>
               <a href="#histoire" className="text-link">Notre promesse <ArrowDown size={15} /></a>
